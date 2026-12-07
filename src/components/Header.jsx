@@ -1,5 +1,9 @@
+import { useAuth } from "../context/AuthContext";
 
 function Header() {
+  const { user } = useAuth();
+  const displayName = user?.email?.split("@")[0] || "Student";
+
   return (
     <header className="header">
       <div>
@@ -8,9 +12,9 @@ function Header() {
       </div>
 
       <div className="header-profile">
-        <div className="profile-avatar">S</div>
+        <div className="profile-avatar" aria-hidden="true">{displayName.charAt(0).toUpperCase()}</div>
         <div>
-          <strong>Student</strong>
+          <strong>{displayName}</strong>
           <p>My Workspace</p>
         </div>
       </div>

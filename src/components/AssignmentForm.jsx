@@ -28,7 +28,12 @@ function AssignmentForm({
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    onSubmit(formData);
+    onSubmit({
+      ...formData,
+      title: formData.title.trim(),
+      course: formData.course.trim(),
+      description: formData.description.trim(),
+    });
   };
 
   return (
@@ -41,6 +46,7 @@ function AssignmentForm({
           value={formData.title}
           onChange={handleChange}
           placeholder="e.g. Research Paper"
+          maxLength={100}
           required
         />
       </div>
@@ -53,6 +59,7 @@ function AssignmentForm({
           value={formData.course}
           onChange={handleChange}
           placeholder="e.g. Biology"
+          maxLength={80}
           required
         />
       </div>
@@ -66,6 +73,7 @@ function AssignmentForm({
           onChange={handleChange}
           placeholder="Assignment details..."
           rows="4"
+          maxLength={1000}
         />
       </div>
 
